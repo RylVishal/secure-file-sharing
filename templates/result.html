@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Scan Result{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="result">
+        Sensitivity Level:
+        <span class="badge 
+            {% if level == 'LOW' %}low
+            {% elif level == 'MEDIUM' %}medium
+            {% else %}high{% endif %}">
+            {{ level }}
+        </span>
+    </div>
+
+    <p><strong>Detected keywords:</strong></p>
+    <ul>
+        {% for d in detected %}
+            <li>{{ d }}</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a class="btn btn-primary" href="{% url 'files:dashboard' %}">
+        Back to Dashboard
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Welcome, {{ user.username }}</h2>
+    <p style="margin-top: 10px; color: #6b7280;">
+        <a href="{% url 'files:upload' %}" class="btn btn-primary">Upload New File</a>
+    </p>
+</div>
+
+<div class="card">
+    <h3>Your Files</h3>
+
+    {% if files %}
+    <table>
+        <thead>
+            <tr>
+                <th>File</th>
+                <th>Sensitivity</th>
+                <th>Uploaded</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in files %}
+            <tr>
+                <td>{{ f.s3_key }}</td>
+
+                <td>
+                    <span class="badge 
+                        {% if f.sensitivity == 'LOW' %}low
+                        {% elif f.sensitivity == 'MEDIUM' %}medium
+                        {% else %}high{% endif %}">
+                        {{ f.sensitivity }}
+                    </span>
+                </td>
+
+                <td>{{ f.uploaded_at|date:"M d, Y H:i" }}</td>
+
+                <td>
+                    <a class="btn btn-primary" href="{% url 'files:download_file' f.id %}">
+                        Download
+                    </a>
+
+                    {% if f.sensitivity == "HIGH" %}
+                        <span class="btn btn-disabled">Blocked</span>
+                    {% else %}
+                        <a class="btn btn-danger" href="{% url 'files:share' f.id %}">
+                            Share
+                        </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="text-align: center; padding: 40px; color: #6b7280;">
+        No files uploaded yet. <a href="{% url 'files:upload' %}" style="color: #2563eb; text-decoration: underline;">Upload your first file</a>
+    </p>
+    {% endif %}
+</div>
+{% endblock %}
